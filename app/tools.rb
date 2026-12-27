@@ -46,7 +46,11 @@ module Clifford
       d1 = a.inverse.gp(m1).gp(a)
       d2 = a.inverse.gp(m2).gp(a)
 
-      d = Clifford::Multivector3D.new [(d1.e0 % (d2.e0 - d2.e2)),0,(d1.e2 % (d2.e0 - d2.e2)),0,0,0,0,0]
+      # Reduce the eigenvalues d0 + d2 and d0 - d2, not the coefficients d0 and d2.
+      s1 = (d1.e0 + d1.e2) % (d2.e0 + d2.e2)
+      s2 = (d1.e0 - d1.e2) % (d2.e0 - d2.e2)
+
+      d = Clifford::Multivector3D.new [Rational(s1 + s2,2),0,Rational(s1 - s2,2),0,0,0,0,0]
 
       a.gp(d).gp(a.inverse)
     end

@@ -23,4 +23,15 @@ class TestTools < Minitest::Test
     assert_equal [1,0], k[1].gp(k[1].inverse).data.uniq
   end
 
+  def test_mod_reduces_eigenvalues
+    a = Clifford::Packing.a
+    pack = lambda do |s1,s2|
+      d = Clifford::Multivector3D.new [Rational(s1 + s2,2),0,Rational(s1 - s2,2),0,0,0,0,0]
+      a.gp(d).gp(a.inverse)
+    end
+
+    assert_equal pack.call(4,1).data, Clifford::Tools.mod(pack.call(9,1),pack.call(5,5)).data
+    assert_equal pack.call(2,1).data, Clifford::Tools.mod(pack.call(9,1),pack.call(7,5)).data
+  end
+
 end
