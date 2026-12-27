@@ -63,7 +63,7 @@ class TestConcealment < Minitest::Test
 
     m1_plus_m2_recovered = Clifford::Concealment.mc_backward(k,c1.plus(c2))
 
-    assert_equal m1_10 + m2_10, Clifford::Packing.cep_backward(m1_plus_m2_recovered)
+    assert_equal m1_10 + m2_10, Clifford::Packing.cep_backward_2(m1_plus_m2_recovered)
   end
 
   def test_addition_mc
@@ -79,7 +79,7 @@ class TestConcealment < Minitest::Test
 
     m1_plus_m2_recovered = Clifford::Concealment.mc_backward(k,c1.plus(c2))
 
-    assert_equal m1_10 + m2_10, Clifford::Packing.cep_backward(m1_plus_m2_recovered)
+    assert_equal m1_10 + m2_10, Clifford::Packing.cep_backward_2(m1_plus_m2_recovered)
   end
 
   def test_multiplication_mc
@@ -95,7 +95,7 @@ class TestConcealment < Minitest::Test
 
     m1_times_m2_recovered = Clifford::Concealment.mc_backward(k,c1.gp(c2))
 
-    assert_equal m1_10 * m2_10, Clifford::Packing.cep_backward(m1_times_m2_recovered)
+    assert_equal m1_10 * m2_10, Clifford::Packing.cep_backward_2(m1_times_m2_recovered)
   end
 
 end

@@ -13,7 +13,7 @@ class TestTools < Minitest::Test
 
     m1_mod_m2 = Clifford::Tools.mod(m1,m2)
 
-    assert_equal m1_10 % m2_10, Clifford::Packing.cep_backward(m1_mod_m2)
+    assert_equal m1_10 % m2_10, Clifford::Packing.cep_backward_2(m1_mod_m2)
   end
 
   def test_generate_regular_keys
